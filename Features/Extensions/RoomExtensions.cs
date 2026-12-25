@@ -20,7 +20,9 @@ public static class RoomExtensions
 
 		FacilityZone facilityZone = (FacilityZone)Enum.Parse(typeof(FacilityZone), split[0], true);
 		RoomShape roomShape = (RoomShape)Enum.Parse(typeof(RoomShape), split[1], true);
-		RoomName roomName = (RoomName)Enum.Parse(typeof(RoomName), split[2], true);
+		RoomName roomName = split[2].Equals("Outside", StringComparison.InvariantCultureIgnoreCase)
+			? RoomName.SzExterior
+			: (RoomName)Enum.Parse(typeof(RoomName), split[2], true);
 
 		return ListPool<Room>.Shared.Rent(Room.List.Where(x => x.Base != null && x.Zone == facilityZone && x.Shape == roomShape && x.Name == roomName));
 	}
